@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #020617, #0f172a);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    .box {
+        background: #020617;
+        padding: 25px;
+        border-radius: 14px;
+        width: 280px;
+        box-shadow: 0 0 25px rgba(0,0,0,.6);
+        text-align: center;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: none;
+        font-size: 15px;
+    }
+
+    button {
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+        transform: scale(1.03);
+    }
+
+    #resultado {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }#display {
+    background: black;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 28px;
+    text-align: right;
+    margin-bottom: 12px;
+    overflow-x: auto;
+}
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.teclado button {
+    height: 55px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 12px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+}
+
+.teclado button:hover {
+    background: #334155;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.igual {
+    background: #2563eb;
+}
+
+.igual:hover {
+    background: #1d4ed8;
+}
+</style>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+</head>
+<body>
+
+    <h1>Minha Calculadora</h1>
+
+</body>
+</html>
+<body>
+
+    <h1>Calculadora</h1><div class="box">
+    <div class="box">
+    <h2>Calculadora</h2>
+
+    <div id="display">0</div>
+
+    <div class="teclado">
+        <button onclick="limpar()">C</button>
+        <button onclick="apagar()">⌫</button>
+        <button onclick="operar('/')">÷</button>
+
+        <button onclick="digitar('7')">7</button>
+        <button onclick="digitar('8')">8</button>
+        <button onclick="digitar('9')">9</button>
+        <button onclick="operar('*')">×</button>
+
+        <button onclick="digitar('4')">4</button>
+        <button onclick="digitar('5')">5</button>
+        <button onclick="digitar('6')">6</button>
+        <button onclick="operar('-')">−</button>
+
+        <button onclick="digitar('1')">1</button>
+        <button onclick="digitar('2')">2</button>
+        <button onclick="digitar('3')">3</button>
+        <button onclick="operar('+')">+</button>
+
+        <button onclick="digitar('0')" class="zero">0</button>
+        <button onclick="digitar('.')">.</button>
+        <button onclick="calcular()" class="igual">=</button>
+    </div>
+</div>
+</div>
+
+</body><script>
+  let display = document.getElementById("display");
+    let conta = "";
+
+    function digitar(valor) {
+        if (display.innerText === "0") {
+            display.innerText = valor;
+            conta = valor;
+        } else {
+            display.innerText += valor;
+            conta += valor;
+        }
+    }
+
+    function operar(op) {
+        if (conta === "") return;
+
+        let ultimo = conta[conta.length - 1];
+
+        if ("+-*/".includes(ultimo)) {
+            conta = conta.slice(0, -1) + op;
+        } else {
+            conta += op;
+        }
+
+        display.innerText = conta;
+    }
+
+    function calcular() {
+        try {
+            let resultado = eval(conta);
+
+            if (!isFinite(resultado)) {
+                display.innerText = "Erro";
+                conta = "";
+            } else {
+                display.innerText = resultado;
+                conta = resultado.toString();
+            }
+        } catch (e) {
+            display.innerText = "Erro";
+            conta = "";
+        }
+    }
+
+    function limpar() {
+        conta = "";
+        display.innerText = "0";
+    }
+
+    function apagar() {
+        conta = conta.slice(0, -1);
+        display.innerText = conta === "" ? "0" : conta;
+    }
+</script>
